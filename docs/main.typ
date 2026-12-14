@@ -17,12 +17,11 @@
 
 #v(1em)
 
-#let projeto(titulo, assinatura, definicao, dominio_info, img_path) = [
+#let projeto(titulo, assinatura, definicao, img_path) = [
   = #titulo
 
   - *Assinatura:* #assinatura
   - *Definição:* #definicao
-  - *Análise de Domínio:* #dominio_info
 
   #if img_path != none {
     figure(
@@ -32,50 +31,59 @@
   }
 ]
 
-= Introdução e Convenções Adotadas
-Resumo do trabalho e confirmação das convenções obrigatórias da disciplina (MT determinística de fita única, codificações, fita limpa ao final e cabeçote na posição mais à esquerda)[cite: 1, 2].
-
-#pagebreak()
-
-// --- FÁCIL ---
 #projeto(
-  "Projeto Fácil: F2 - Subtração Truncada",
-  $f: NN^2 -> NN$,
-  $f(m, n) = cases(m - n & "se " m >= n, 0 & "senão")$,
-  "Total em NN^2.",
+  "F1: Sucessor ímpar do dobro",
+  $f: NN -> NN$,
+  $f(n) = 2n + 1$,
   "assets/F1.png",
 )
 
-== Ideia Geral e Pseudocódigo
-Seu texto e pseudocódigo aqui...
+== Ideia Geral
+
+1. O cabeçote se move até o conteúdo da fita que representa o índice e troca os dois primeiros `1` por `X`.
+2. Enquanto ainda houver `1` do lado direito do `#`, o cabeçote se move até o `#` e em seguida se move até o primeiro `1` mais à esquerda e o troca por `X`; após isso, o cabeçote se move até o primeiro elemento da tupla e o apaga.
+3. Por fim, o cabeçote se move até o primeiro elemento da fita e apaga tudo que ficou à sua direita.
 
 == Blocos e Símbolos Auxiliares
-Sua tabela de blocos, símbolos e complexidade aqui...
+
+- *`:`*: Sua função é dividir o conteúdo da fita; do seu lado esquerdo fica a entrada, enquanto à sua direita fica a resposta em construção.
 
 #pagebreak()
 
-// --- MÉDIO ---
 #projeto(
-  "Projeto Médio: M2 - Divisão Inteira",
+  "M1 - Multiplicação",
   $f: NN^2 -> NN$,
-  $f(m, n) = floor(m / n)$,
-  "Parcial (indefinida para n = 0).",
-  none,
+  $f(m, n) = m * n$,
+  "assets/M1.png",
 )
 
-== Ideia Geral e Pseudocódigo
-Seu texto e pseudocódigo aqui...
+== Ideia Geral
+
+1. Primeiramente toda entrada é percorrida até o final; em seguida é colocado o símbolo `:`, e a resposta será construída à direita desse símbolo.
+2. Enquanto o multiplicador não possui um único `1`, o cabeçote se move até o `1` mais à direita do multiplicador e o troca por `X`.
+  - Enquanto o multiplicando não possui apenas um único `1`, o cabeçote é movido até o `1` mais à esquerda do multiplicando e o troca por `X`; em seguida, o cabeçote se move até o último símbolo em branco à direita e o troca por `1`. Ao fim deste laço, todos os `X` do multiplicando são trocados por `1`.
+3. Por fim, todo conteúdo à esquerda do `:` é apagado e o `:` é trocado por `1`.
+
+== Blocos e Símbolos Auxiliares
+
+- *`:`*: Sua função é dividir o conteúdo da fita; do seu lado esquerdo fica a entrada, enquanto à sua direita fica a resposta em construção.
+- *`X`*: Sua função é servir como um marcador para os `1` indicando que foram "consumidos", além de ajudar no processo de restaurar o multiplicando.
 
 #pagebreak()
 
-// --- DIFÍCIL ---
 #projeto(
-  "Projeto Difícil: D1 - Busca Mínima numa Tupla de Inteiros",
-  $f: N_ZZ -> ZZ$,
-  $f(X) = min(X)$,
-  "Total sobre N_ZZ.",
-  "assets/F1.png",
+  "D2 – i-ésima projeção numa tupla de racionais ",
+  $f: NN_QQ times NN -> QQ$,
+  $f(X, i) = X_i$,
+  "assets/D2.png",
 )
 
-== Ideia Geral e Pseudocódigo
-Seu texto e pseudocódigo aqui...
+== Ideia Geral
+
+1. O cabeçote se move até o conteúdo da fita que representa o índice e troca os dois primeiros `1` por `X`.
+2. Enquanto ainda houver `1` do lado direito do `#`, o cabeçote se move até o `#` e em seguida se move até o primeiro `1` mais a esquerda e o troca por `X`, após isso o cabeçote se move até o primeiro elemento da tupla e o apaga.
+3. Por fim, o cabeçote se move até o primeiro elemento da fita e apaga tudo que ficou à sua direita.
+
+== Blocos e Símbolos Auxiliares
+
+- *`X`*: Sua função é servir como um marcador para os `1` do índice indicando que foram "consumidos".
