@@ -69,6 +69,35 @@
 - *`:`*: Sua função é dividir o conteúdo da fita; do seu lado esquerdo fica a entrada, enquanto à sua direita fica a resposta em construção.
 - *`X`*: Sua função é servir como um marcador para os `1` indicando que foram "consumidos", além de ajudar no processo de restaurar o multiplicando.
 
+
+#pagebreak()
+
+#projeto(
+  "M2 - Divisão inteira",
+  $f: NN^2 -> NN$,
+  $f(m, n) = floor(m / n)$,
+  "assets/M2.png",
+)
+
+== Ideia Geral
+
+1. O bloco `prepara` apaga o primeiro `1` do dividendo, avança até o divisor após `#`, marca um `1` com `S` e anexa um novo `#` ao final da fita seguido de `1` (preparando o espaço do quociente).
+2. Em loop, `subtrai_divisor` percorre até `S`, marca um `1` do divisor com `X`, volta à esquerda até o branco e marca um `1` do dividendo com `Y`; ao completar um grupo do divisor, `anexa_um` escreve um `1` no fim da fita e `restaura_divisor` retorna os `X` do divisor para `1`.
+3. Quando não há mais `1`s suficientes no divisor (ou quando o dividendo se esgota), `ir_inicio` retorna ao início da fita e `apaga_arg` remove os argumentos iniciais até chegar ao quociente final.
+
+== Blocos e Símbolos Auxiliares
+
+- *`prepara`*: Configura a fita inicial apagando um `1` do dividendo, marcando o início do divisor com `S` e criando o delimitador `#` e o primeiro `1` do quociente no fim da fita.
+- *`subtrai_divisor`*: Consome um `1` do divisor marcando-o com `X` e pareia com um `1` do dividendo marcando-o com `Y`, repetindo até completar o divisor ou esgotar o dividendo/divisor.
+- *`anexa_um`*: Avança até o fim da fita e escreve `1` para incrementar o quociente quando uma subtração completa ocorre.
+- *`restaura_divisor`*: Retorna para a esquerda convertendo os marcadores `X` de volta em `1` para permitir novas subtrações.
+- *`ir_inicio`*: Move o cabeçote para a esquerda até o branco e avança uma casa à direita para o início da fita.
+- *`apaga_arg`*: Apaga símbolos da fita até o `#` (avançando uma posição após ele) para limpar os argumentos intermediários ao final.
+- *`S`*: Marca o `1` inicial do divisor e delimita a região do divisor durante as rodadas de subtração.
+- *`X`*: Marca temporariamente cada `1` consumido do divisor durante uma rodada, sendo restaurado para `1` em seguida.
+- *`Y`*: Marca cada `1` do dividendo já pareado/consumido durante o processo de divisão.
+
+
 #pagebreak()
 
 #projeto(
