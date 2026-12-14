@@ -51,6 +51,42 @@
 #pagebreak()
 
 #projeto(
+  "F2 - Subtração truncada",
+  $f: NN^2 -> NN$,
+  $f(m, n) = cases(m - n & "se" m >= n, 0 & "caso contrário")$,
+  "assets/F2.png",
+)
+
+== Ideia Geral
+
+A máquina recebe $1^(m+1)\#1^(n+1)$ na fita e consome pares de `1`s das extremidades em direção ao separador `#`, sem necessidade de símbolos auxiliares:
+
+1. O bloco `ir_fim_direita` move o cabeçote até o símbolo não-branco mais à direita.
+  - Se lê `1` (ainda há unidades em $n$), apaga-o (`□`), move uma posição à esquerda e aciona `voltar_inicio`.
+  - Se lê `#` ($n$ terminou primeiro, logo $m >= n$), substitui `#` por `1` (garantindo a codificação $1^((m - n) + 1)$), aciona `voltar_inicio` para posicionar o cabeçote no `1` mais à esquerda e encerra no estado final.
+2. Ao retornar pelo bloco `voltar_inicio`, o cabeçote lê o símbolo mais à esquerda:
+  - Se lê `1` (ainda há unidades em $m$), apaga-o (`□`), move uma posição à direita e retorna a `ir_fim_direita`, repetindo o laço.
+  - Se lê `#` ($m$ terminou primeiro, logo $m < n$), substitui `#` por `1` (representando $0$), move à direita e aciona `apagar_resto_dir` para limpar os `1`s restantes de $n$, encerrando com o cabeçote sobre o único `1` da fita.
+
+== Blocos e Símbolos Auxiliares
+
+- *`ir_fim_direita`*:
+  - *Condição:* Cabeçote posicionado sobre qualquer símbolo não-branco (`1` ou `#`).
+  - *Resultado:* Fita inalterada; cabeçote posicionado sobre o símbolo não-branco mais à direita.
+  - *Funcionamento:* Avança para a direita sobre `1` e `#` até encontrar branco (`□`), recuando uma célula à esquerda.
+- *`voltar_inicio`*:
+  - *Condição:* Cabeçote posicionado sobre qualquer símbolo não-branco (`1` ou `#`).
+  - *Resultado:* Fita inalterada; cabeçote posicionado sobre o símbolo não-branco mais à esquerda.
+  - *Funcionamento:* Recua para a esquerda sobre `1` e `#` até encontrar branco (`□`), avançando uma célula à direita.
+- *`apagar_resto_dir`*:
+  - *Condição:* Cabeçote posicionado imediatamente à direita do `1` que substituiu o `#` (sobre `1` ou `□`).
+  - *Resultado:* Todos os `1`s à direita são apagados; cabeçote posicionado sobre o único `1` restante na fita.
+  - *Funcionamento:* Percorre a fita para a direita substituindo `1` por `□` até encontrar `□`; em seguida, recua para a esquerda sobre os brancos até parar (`S`) sobre o `1`.
+- *Símbolos auxiliares:* Nenhum.
+
+#pagebreak()
+
+#projeto(
   "M1 - Multiplicação",
   $f: NN^2 -> NN$,
   $f(m, n) = m * n$,
