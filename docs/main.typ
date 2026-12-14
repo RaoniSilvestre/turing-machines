@@ -134,6 +134,35 @@ A máquina recebe $1^(m+1)\#1^(n+1)$ na fita e consome pares de `1`s das extremi
 - *`Y`*: Marca cada `1` do dividendo já pareado/consumido durante o processo de divisão.
 
 
+
+#pagebreak()
+
+#projeto(
+  "D1 - Busca mínima numa tupla de inteiros",
+  $f: N_ZZ -> ZZ$,
+  $f(X) = min(X)$,
+  "assets/D1.png",
+)
+
+== Ideia Geral
+
+1. O cabeçote lê o primeiro elemento da tupla usando `prox_num`; se não houver mais elementos após ele (fim da fita), a máquina retorna ao início com `ir_inicio` e encerra em `qf`.
+2. Caso exista um próximo elemento, `ir_inicio` reposiciona o cabeçote no início e o bloco `comparar` confronta os dois primeiros inteiros da tupla levando em conta os sinais (`+` ou `-`) e a magnitude em unário, escrevendo `G` (maior), `L` (menor) ou `E` (igual) à esquerda do primeiro número.
+3. De acordo com o resultado da comparação e os sinais dos operandos, `apaga_primeiro` ou `apaga_segundo` elimina o maior elemento da fita (usando `andar_dir_X` para deslocar o primeiro número sobre o espaço apagado quando necessário), repetindo o ciclo até restar apenas o menor inteiro.
+
+== Blocos e Símbolos Auxiliares
+
+- *`prox_num`*: Percorre um inteiro a partir de seu sinal (`+` ou `-`) até alcançar o delimitador `,` ou o espaço em branco ao final da fita.
+- *`ir_inicio`*: Move o cabeçote para a esquerda até o primeiro espaço em branco e avança uma casa para o início do conteúdo da fita.
+- *`comparar`*: Compara a quantidade de `1`s dos dois primeiros números marcando-os com `A`, restaura os `1`s ao final e escreve à esquerda do primeiro elemento `G` (primeiro maior), `L` (primeiro menor) ou `E` (iguais).
+- *`apaga_primeiro`*: Apaga o sinal, todos os `1`s e o separador `,` do primeiro número da fita, posicionando o cabeçote no início do elemento seguinte.
+- *`apaga_segundo`*: Substitui o separador `,` e o segundo número por `X` e aciona `andar_dir_X` para deslocar o primeiro número para a direita, eliminando o segundo argumento sem deixar lacunas.
+- *`andar_dir_X`*: Desloca o sinal e os `1`s do primeiro número sobre as posições marcadas com `X`, removendo os marcadores ao final.
+- *`A`*: Marca temporariamente os `1`s já pareados durante a comparação de magnitude no bloco `comparar`.
+- *`G`, `L`, `E`*: Indicam o resultado da comparação de magnitude entre os dois primeiros elementos (maior, menor ou igual, respectivamente), sendo apagados logo em seguida.
+- *`X`*: Preenche temporariamente a região do segundo número apagado para guiar o deslocamento do primeiro número à direita.
+
+
 #pagebreak()
 
 #projeto(
