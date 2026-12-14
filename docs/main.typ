@@ -12,7 +12,7 @@
   Relatório do Trabalho Prático
 
   #v(0.8em)
-  Integrantes: Raoni Silva, Thiago Freire, Gabriel Carvalho, Heitor Campos, Francisco Gabriel, Alexandre
+  Integrantes: Raoni Silva, Thiago Freire, Gabriel Carvalho, Heitor Campos, Francisco Gabriel, Alexandre Ribeiro
 ]
 
 #v(1em)
@@ -40,10 +40,9 @@
 
 == Ideia Geral
 
-1. O cabeçote se move até o conteúdo da fita que representa o índice e troca os dois primeiros `1` por `X`.
-2. Enquanto ainda houver `1` do lado direito do `#`, o cabeçote se move até o `#` e em seguida se move até o primeiro `1` mais à esquerda e o troca por `X`; após isso, o cabeçote se move até o primeiro elemento da tupla e o apaga.
-3. Por fim, o cabeçote se move até o primeiro elemento da fita e apaga tudo que ficou à sua direita.
-
+1. O cabeçote percorre a entrada $1^((n+ 1))$, escreve : e retorna ao início.
+2. A cada volta, apaga o 1 mais à esquerda da entrada, vai até o fim da fita e acrescenta 11 à direita do :. Após isso, retorna ao :, caso ainda haja 1 à esquerda, inicia mais outra volta.
+3. Por fim, apaga o : quando a entrada for consumida. A fita fica apenas com a saída $1^(2(n+1)) = 1^((2n+1)+1)$, codificação de $2n+1. $
 == Blocos e Símbolos Auxiliares
 
 - *`:`*: Sua função é dividir o conteúdo da fita; do seu lado esquerdo fica a entrada, enquanto à sua direita fica a resposta em construção.

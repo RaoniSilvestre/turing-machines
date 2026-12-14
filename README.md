@@ -39,4 +39,4 @@ turing-machines/
 - **Gabriel Carvalho**
 - **Heitor Campos**
 - **Francisco Gabriel**
-- **Alexandre**
+- **Alexandre Ribeiro**
